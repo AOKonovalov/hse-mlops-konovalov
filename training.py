@@ -12,6 +12,9 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
+import pickle
+from sklearn.metrics import mean_absolute_error
+
 
 NUMERIC_FEATURES = [
     "latitude",
@@ -89,3 +92,26 @@ def build_pipeline():
     features = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 
     return model, features
+
+
+
+def main():
+    train_df, test_df = split_data(load_data())
+    model, features = build_pipeline()
+    model.fit(train_df[features], train_df["price"])
+
+    predictions = model.predict(test_df[features])
+    mae = mean_absolute_error(test_df["price"], predictions)
+    print(f"MAE: {mae:.2f}")
+
+    path = Path(os.environ.get("MODEL_PATH", "model.pkl"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with path.open("wb") as file:
+        pickle.dump(model, file)
+
+    print(f"Модель сохранена: {path}")
+
+
+if __name__ == "__main__":
+    main()
