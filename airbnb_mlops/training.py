@@ -34,7 +34,7 @@ CATEGORICAL_FEATURES = [
 
 
 def load_data():
-    load_dotenv(Path(__file__).with_name(".env"), override=True)
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 
     s3 = boto3.client(
         "s3",
