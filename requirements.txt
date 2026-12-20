@@ -8,3 +8,5 @@ uvicorn
 mlflow
 pytest
 httpx2
+streamlit
+plotly
